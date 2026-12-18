@@ -54,13 +54,38 @@ Task 4 – Lab It Up!
 
 Now it was time to investigate the target machine and collect information about its Active Directory environment.
 
-1. Network Enumeration
+### 1. Network Enumeration
 
-I started by identifying the available services and discovering information about the Domain Controller.
-command : nmap -sV -sC <ip of you machine here>
+I started the enumeration phase by performing a service and version detection scan against the target machine using Nmap.
 
-The scan revealed the following information:
-https://hackvi.medium.com/zero-logon-tryhackme-f80ab16fc97d#:~:text=Primero%20vamos%20a%20realizar%20un%20escaneo%20de%20puertos%20con%20nmap.
+**Command:**
+
+```bash
+nmap -sV -sC <TARGET_IP>
+```
+
+**Scan Results:**
+
+```text
+PORT     STATE SERVICE       VERSION
+53/tcp   open  domain        Simple DNS Plus
+88/tcp   open  kerberos-sec  Microsoft Windows Kerberos
+389/tcp  open  ldap          AD LDAP (Domain: hololive.local)
+445/tcp  open  microsoft-ds?
+5985/tcp open  http          Microsoft HTTPAPI (WinRM)
+```
+
+**Analysis:**
+
+The scan revealed several services commonly associated with Windows Active Directory environments.
+
+- **53 – DNS:** Used for domain name resolution.
+- **88 – Kerberos:** Authentication protocol used in Active Directory.
+- **389 – LDAP:** Used to access and manage directory information.
+- **445 – SMB:** Windows file sharing and network communication.
+- **5985 – WinRM:** Windows Remote Management over HTTP.
+
+The enumeration results helped identify the target as a Domain Controller and revealed the following information:
 
 
 Question
