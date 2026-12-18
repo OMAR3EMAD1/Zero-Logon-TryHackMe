@@ -60,7 +60,9 @@ I started by identifying the available services and discovering information abou
 command : nmap -sV -sC <ip of you machine here>
 
 The scan revealed the following information:
-https://miro.medium.com/v2/resize:fit:828/format:webp/1*KmiMibXIT7WP-FN46LZdsQ.png
+https://hackvi.medium.com/zero-logon-tryhackme-f80ab16fc97d#:~:text=Primero%20vamos%20a%20realizar%20un%20escaneo%20de%20puertos%20con%20nmap.
+
+
 Question
 
 Answer
